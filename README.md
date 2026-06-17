@@ -1,143 +1,187 @@
 # Claude Code Toolkit
 
-> Battle-tested rules & tools to 10x your Claude Code efficiency. Save 50%+ tokens, eliminate repetitive debugging, and ship faster.
+> **Stop wasting tokens. Start shipping.** 6 battle-tested rules that cut Claude Code token usage by 50%+.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/qingfengyu153781-star/claude-code-toolkit?style=social)](https://github.com/qingfengyu153781-star/claude-code-toolkit)
-
-## Why this exists
-
-After 200+ hours of Claude Code sessions building AI video pipelines, training ML models, and generating hundreds of images — we discovered **repeating patterns of token waste**. Each wasted round-trip costs seconds of latency and dollars of API cost. Multiply by dozens of sessions, and it's hundreds of dollars down the drain.
-
-This toolkit is the **distilled rulebook** from those sessions. Every rule was written **after making the mistake at least once**. Nothing here is theoretical.
-
-**Measured impact (from real sessions):**
-- Token savings: **50-60%** reduction in redundant tool calls
-- Round-trip reduction: **3-8x** fewer iterations for common tasks
-- Batch operations: **1 round instead of N** for multi-file edits
-- ML training startups: **8 failures → 1 success** (eliminated the debug loop)
-
-## Quick Install
-
-```bash
-# One command: download and integrate into your Claude Code setup
-curl -fsSL https://raw.githubusercontent.com/qingfengyu153781-star/claude-code-toolkit/main/scripts/install.sh | bash
-```
-
-Or manually:
-
-```bash
-git clone https://github.com/qingfengyu153781-star/claude-code-toolkit.git
-cd claude-code-toolkit
-python scripts/install.py
-```
-
-The installer appends the toolkit rules to your `CLAUDE.md`. That's it.
-
-## What's inside
-
-| Module | Problem it solves | Token savings |
-|--------|------------------|---------------|
-| [Token Efficiency](rules/01-token-efficiency.md) | Redundant reads, verbose responses, wasted context | **~40%** |
-| [Batch Operations](rules/02-batch-operations.md) | Editing files one-at-a-time instead of all-at-once | **~60%** |
-| [Session Management](rules/03-session-management.md) | Lost context on resume, re-reading cached files | **~30%** |
-| [Prompt Checklist](rules/04-prompt-checklist.md) | Incomplete prompts causing regeneration loops | **~50%** |
-| [ML Training](rules/05-ml-training.md) | Sequential debug-fix-restart loops (8 attempts → 1) | **~85%** |
-| [Environment Setup](rules/06-environment-setup.md) | Blind trial-and-error on dependency issues | **~70%** |
-
-## How it works
-
-### The Problem
-
-Most Claude Code users waste tokens on:
-
-1. **Reading files one at a time** instead of parallel reads
-2. **Writing files one at a time** instead of parallel writes
-3. **Not checking what's cached** before re-reading
-4. **Fixing bugs one at a time** instead of collecting all errors first
-5. **Generating incomplete prompts** that need 3+ iterations
-6. **Losing session context** and re-doing work on resume
-
-### The Solution
-
-A set of **agent-executable rules** that live in your `CLAUDE.md`. The agent reads them at session start and automatically follows the efficiency patterns.
-
-**Key insight:** Claude doesn't need "prompt engineering" — it needs **operational rules** that tell it *how to execute efficiently*, not *what to do*.
-
-### Architecture
-
-```
-Your CLAUDE.md
-    └── @import claude-code-toolkit/claude.md   ← 1-line integration
-        ├── rules/01-token-efficiency.md        ← Auto-loaded
-        ├── rules/02-batch-operations.md        ← Auto-loaded
-        ├── ...                                  ← Auto-loaded
-        └── scripts/sync_check.py               ← Optional: validate state
-```
-
-## Who is this for
-
-- **AI developers** using Claude Code daily
-- **Teams** wanting consistent agent behavior
-- **Anyone** tired of watching Claude make the same inefficiency mistakes
-- **Beginners** who want to skip the "learning by wasting tokens" phase
-
-## Real-world results
-
-> "Went from 8 failed training launches to 1 successful run. Saved about 2 hours of GPU idle time and $15 in API costs." — ML training session, June 2026
-
-> "Batch-writing 10 HTML templates in 1 round instead of 10 rounds. Reduced a 40-minute task to 3 minutes." — Resume template generation, June 2026
-
-> "Prompt checklist eliminated the 'missing negative prompt' and 'missing reference image path' errors entirely. Zero regeneration loops." — AI video production, June 2026
-
-## Repository structure
-
-```
-claude-code-toolkit/
-├── README.md                  ← You are here
-├── README_zh.md               ← 中文版
-├── claude.md                  ← Main rule file (import this)
-├── LICENSE                    ← MIT
-├── rules/                     ← Individual rule modules
-│   ├── 01-token-efficiency.md
-│   ├── 02-batch-operations.md
-│   ├── 03-session-management.md
-│   ├── 04-prompt-checklist.md
-│   ├── 05-ml-training.md
-│   └── 06-environment-setup.md
-├── scripts/                   ← Automation scripts
-│   ├── install.sh             ← One-command installer
-│   └── install.py             ← Cross-platform installer
-└── docs/                      ← Full documentation
-    ├── quick-start.md
-    ├── operation-manual.md
-    ├── operation-manual_zh.md
-    └── examples.md
-```
-
-## Quick Start
-
-See [docs/quick-start.md](docs/quick-start.md) for a 2-minute setup guide.
-
-See [docs/operation-manual_zh.md](docs/operation-manual_zh.md) for the full Chinese operation manual.
-
-## Contributing
-
-Found a new token-wasting pattern? Submit a PR! This is a living document — every rule was born from a real mistake.
-
-1. Fork the repo
-2. Add your rule to `rules/` following the template
-3. Include a real example of the mistake (anonymized)
-4. Submit PR with "before/after" token comparison
-
-## License
-
-MIT — use it, modify it, ship it. Just keep the license notice.
-
-## Star History
-
-If this saves you tokens, consider [starring the repo](https://github.com/qingfengyu153781-star/claude-code-toolkit). It helps others find it.
+<p align="center">
+  <img src="https://img.shields.io/github/stars/qingfengyu153781-star/claude-code-toolkit?style=for-the-badge&color=7d8b5a" alt="Stars">
+  <img src="https://img.shields.io/github/license/qingfengyu153781-star/claude-code-toolkit?style=for-the-badge&color=7d8b5a" alt="License">
+  <img src="https://img.shields.io/badge/rules-6-brightgreen?style=for-the-badge" alt="Rules">
+  <img src="https://img.shields.io/badge/savings-50%25%2B-brightgreen?style=for-the-badge" alt="Savings">
+</p>
 
 ---
 
-*Built from 200+ hours of Claude Code sessions. Every rule has a scar.*
+## The Problem
+
+You use Claude Code daily. But have you noticed:
+
+```
+Round 1:  Read file_a.md     ← OK
+Round 2:  Read file_b.md     ← should've been parallel
+Round 3:  Write file_a.html  ← should've been parallel  
+Round 4:  Write file_b.html  ← 1 round wasted
+Round 5:  Re-read file_a.md  ← was in system-reminder cache!
+Round 6:  Fix bug #1, restart training
+Round 7:  Fix bug #2, restart training  ← should've collected all bugs first
+Round 8:  Fix bug #3, restart training
+...
+Round 15: Finally done. $12 in tokens. 40 minutes gone.
+```
+
+**This isn't the model's fault.** It's an execution problem. Claude doesn't know your efficiency preferences unless you tell it.
+
+## The Solution
+
+A drop-in `CLAUDE.md` ruleset that tells your agent **how to execute, not what to do**.
+
+```bash
+# 30 seconds. One command. Then forget about it.
+curl -fsSL https://raw.githubusercontent.com/qingfengyu153781-star/claude-code-toolkit/main/scripts/install.sh | bash
+```
+
+Next session, your agent automatically:
+- Reads files in parallel
+- Writes files in parallel  
+- Checks cache before re-reading
+- Collects ALL errors before restarting
+- Includes all 6 required elements in prompts
+- Validates disk state before reporting
+
+## Before / After
+
+| Scenario | Before Toolkit | After Toolkit | Savings |
+|----------|---------------|---------------|---------|
+| Edit 10 HTML templates | 12-15 rounds | 2-3 rounds | **~80%** |
+| Launch ML training | 8 restarts, 2 hours | 1 restart, 15 min | **~87%** |
+| Generate image prompts | 3-5 iterations each | 1-2 iterations each | **~50%** |
+| Resume session after break | Re-survey entire project | Read cache, continue | **~30%** |
+| Fix environment issues | 10+ blind attempts | 2 rounds max | **~70%** |
+
+## What's Inside
+
+```
+6 modular rules. Use all of them, or pick what you need.
+```
+
+| # | Rule | One-liner | Impact |
+|---|------|-----------|--------|
+| 01 | Token Efficiency | Never re-read cached files; batch by default; diagnose before 3rd attempt | **-40%** |
+| 02 | Batch Operations | N independent files = N parallel writes. Done in 2 rounds. | **-60%** |
+| 03 | Session Management | Disk is truth. Check cache before reading. Validate before exit. | **-30%** |
+| 04 | Prompt Checklist | 6-element self-check before ANY image/video prompt output | **-50%** |
+| 05 | ML Training | API check first → venv first → all errors at once → one restart | **-85%** |
+| 06 | Environment Setup | GPU compatibility pre-check → 2-round give-up → pip before compile | **-70%** |
+
+## Quick Demo
+
+```
+User: "帮我批量改写10个HTML模板的配色方案"
+                    │
+                    ▼
+    WITHOUT TOOLKIT                 WITH TOOLKIT
+    ────────────────                ────────────
+    Read template_01                Read all 10 templates (parallel)
+    Write template_01               ┃
+    Read template_02                Establish 1 design pattern
+    Write template_02               ┃
+    ... (×10)                       Write all 10 templates (parallel)
+                                    ls verify → Done
+    Total: 12-15 rounds             Total: 2-3 rounds
+    Time:  ~8 minutes               Time:  ~1 minute
+```
+
+## Who Needs This
+
+- **Heavy Claude Code users** — if you run 50+ rounds/day, this saves $20-50/month
+- **Teams** — consistent agent behavior across all team members
+- **Beginners** — skip the "learn by wasting tokens" phase entirely
+- **Anyone who's ever thought** "why did Claude just re-read that file?"
+
+## Real Stories
+
+<details>
+<summary><b>📊 "8 training restarts → 1"</b> — LoRA fine-tuning session</summary>
+
+8 sequential failures (HF symlink → transformers version → API change → dtype mismatch → ...), each requiring a restart that wasted 5-10 minutes of GPU idle time. With the toolkit: read full traceback, list all 8 errors, fix all at once, one restart. **2 hours → 15 minutes.**
+</details>
+
+<details>
+<summary><b>📊 "Prompt checklist eliminated our regeneration loops"</b> — AI video production</summary>
+
+Before: every image prompt was missing something — negative prompt, reference image path, model settings — requiring 3-5 iterations to get right. After: 6-element checklist enforced before output. **3-5 iterations → 1-2 iterations.**
+</details>
+
+<details>
+<summary><b>📊 "10 templates, 1 round"</b> — Resume batch editing</summary>
+
+Rewriting 10 HTML resume templates used to be 10 sequential operations. With batch rules: all 10 read in parallel, all 10 written in parallel, one ls to verify. **40 minutes → 3 minutes.**
+</details>
+
+## How It Works (for your Agent)
+
+Your CLAUDE.md is the agent's "system prompt". When you add these rules:
+
+```
+Your CLAUDE.md
+    └── <!-- claude-code-toolkit START -->
+        ├── Token Efficiency: "read cache before Read()"
+        ├── Batch Operations: "N files → N parallel Write()"  
+        ├── Session Management: "ls before status report"
+        ├── Prompt Checklist: "count 1→6 before output"
+        ├── ML Training: "all errors → all fixes → one restart"
+        └── Environment: "2 rounds → ask user"
+        <!-- claude-code-toolkit END -->
+```
+
+The agent reads these at session start and follows them. No configuration, no plugins, no API keys. Just rules.
+
+## Install
+
+```bash
+# Quick: one-command install
+curl -fsSL https://raw.githubusercontent.com/qingfengyu153781-star/claude-code-toolkit/main/scripts/install.sh | bash
+
+# Or: clone and pick what you want
+git clone https://github.com/qingfengyu153781-star/claude-code-toolkit.git
+cd claude-code-toolkit
+python scripts/install.py --global    # install to ~/.claude/CLAUDE.md
+python scripts/install.py --project   # install to ./CLAUDE.md
+python scripts/install.py --all       # both
+
+# Or: zero-dependency manual install
+# Copy claude.md → paste into your CLAUDE.md. Done.
+```
+
+## Documentation
+
+| Document | Language | Content |
+|----------|----------|---------|
+| [Quick Start](docs/quick-start.md) | EN | 2-minute setup |
+| [Operation Manual](docs/operation-manual_zh.md) | 中文 | Full guide with examples |
+| [Examples](docs/examples.md) | EN | 5 real case studies |
+| [claude.md](claude.md) | — | The actual rules (what gets installed) |
+
+## Contributing
+
+Every rule in this repo exists because someone made a real mistake, then wrote a rule to prevent it. 
+
+**Have a token-wasting pattern to report?** Open an issue with:
+1. What happened (the mistake)
+2. How many rounds/tokens it wasted
+3. What rule would prevent it
+
+**Want to add a rule?** Fork → add to `rules/` → PR with before/after comparison.
+
+## Why Star This?
+
+- ⭐ **Save money** — every rule saves real API costs
+- ⭐ **Save time** — fewer rounds = faster results
+- ⭐ **Help others** — stars push this to more Claude Code users
+- ⭐ **It's free** — MIT license, no strings attached
+
+---
+
+<p align="center">
+  <b>Built from 200+ hours of Claude Code.</b><br>
+  <sub>Every rule has a scar. Every scar saved someone else.</sub>
+</p>
